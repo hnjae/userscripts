@@ -1,0 +1,9 @@
+#:schema https://cdn.jsdelivr.net/gh/crate-ci/typos@master/config.schema.json
+# SPDX-FileCopyrightText: 2026 KIM Hyunjae
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[default]
+locale = "en"
+
+[files]
+ignore-dot = false

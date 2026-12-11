@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 let
-  nixpkgs = fetchTarball "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
+  nixpkgs = fetchTarball "https://flakehub.com/f/NixOS/nixpkgs/0";
   pkgs = import nixpkgs {
     config = { };
     overlays = [ ];
   };
 in
-pkgs.mkShellNoCc {
+pkgs.mkShellNoCC {
   packages = with pkgs; [
     # JavaScript toolchain. Bun installs dependencies and runs workspace
     # scripts; Node stays for Vite, which only supports the Node runtime.
@@ -22,7 +22,10 @@ pkgs.mkShellNoCc {
     # Git hooks (prek.toml)
     cocogitto
     deadnix
-    editorconfig-checker
+    git
+    nixf-diagnose
+    shellcheck
+    shellharden
     statix
     typos
 
@@ -30,6 +33,7 @@ pkgs.mkShellNoCc {
     biome
     nixfmt
     rumdl
+    shfmt
     taplo
     treefmt
     yamlfmt
@@ -38,10 +42,11 @@ pkgs.mkShellNoCc {
     reuse
   ];
 
-  shellHook = ''
-    bun install
-    # --force replaces hook shims left behind by other managers (for example
-    # the pre-commit shims devenv installed before this repo moved to prek).
-    prek install --force
-  '';
+  shellHook = # sh
+    ''
+      bun install
+      # --force replaces hook shims left behind by other managers (for example
+      # the pre-commit shims devenv installed before this repo moved to prek).
+      prek install --force --quiet
+    '';
 }

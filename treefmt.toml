@@ -1,54 +1,92 @@
 # SPDX-FileCopyrightText: 2026 KIM Hyunjae
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Run `treefmt` to format the whole tree or `treefmt --fail-on-change --no-cache`
-# to check it, as the prek hook does.
+tree-root-file = "treefmt.toml"
+walk = "git"
+excludes = ["*.lock"]
 
-excludes = [
-  "*.lock",
+[formatter.nixfmt]
+command = "nixfmt"
+includes = ["*.nix"]
+
+[formatter.taplo]
+command = "taplo"
+options = ["fmt"]
+includes = ["*.toml"]
+
+[formatter.yamlfmt]
+command = "yamlfmt"
+options = ["-conf", "yamlfmt.yaml"]
+includes = ["*.yaml", "*.yml"]
+
+[formatter.just]
+command = "just"
+options = ["--unstable", "--fmt", "--justfile"]
+includes = [
+  "justfile",
+  ".justfile",
+  "**/justfile",
+  "**/.justfile",
+  "*.just",
+  "*.justfile",
 ]
+no-positional-arg-support = true
+
+[formatter.rumdl]
+command = "rumdl"
+options = ["fmt"]
+includes = ["*.md", "*.markdown"]
+
+[formatter.shellharden]
+command = "shellharden"
+options = ["--replace"]
+includes = [
+  "*.sh",
+  "*.bash",
+  ".envrc",
+  ".envrc.*",
+  ".env",
+  ".env.*",
+  "**/.envrc",
+  "**/.envrc.*",
+  "**/.env",
+  "**/.env.*",
+]
+priority = 10
+
+[formatter.shfmt]
+command = "shfmt"
+options = ["-w"]
+includes = [
+  "*.sh",
+  "*.bash",
+  ".envrc",
+  ".envrc.*",
+  ".env",
+  ".env.*",
+  "**/.envrc",
+  "**/.envrc.*",
+  "**/.env",
+  "**/.env.*",
+]
+priority = 30
 
 [formatter.biome]
 command = "biome"
-options = [
-  "format",
-  "--write",
-  "--no-errors-on-unmatched",
-]
+options = ["format", "--write", "--no-errors-on-unmatched"]
 includes = [
   "*.js",
-  "*.ts",
-  "*.mjs",
-  "*.mts",
-  "*.cjs",
-  "*.cts",
   "*.jsx",
+  "*.ts",
   "*.tsx",
+  "*.mjs",
+  "*.cjs",
+  "*.mts",
+  "*.cts",
   "*.d.ts",
   "*.d.cts",
   "*.d.mts",
   "*.json",
   "*.jsonc",
   "*.css",
-]
-
-[formatter.nixfmt]
-command = "nixfmt"
-includes = ["*.nix"]
-
-[formatter.rumdl]
-command = "rumdl"
-options = ["fmt"]
-includes = ["*.md"]
-
-[formatter.taplo]
-command = "taplo"
-options = ["format"]
-includes = ["*.toml"]
-
-[formatter.yamlfmt]
-command = "yamlfmt"
-includes = [
-  "*.yaml",
-  "*.yml",
 ]

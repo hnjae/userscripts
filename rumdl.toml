@@ -4,6 +4,7 @@
 [global]
 flavor = "standard"
 disable = [
+  "fenced-code-language",
   "first-line-heading",
   "heading-increment",
   "line-length",
